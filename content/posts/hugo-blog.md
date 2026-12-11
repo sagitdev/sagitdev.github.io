@@ -8,7 +8,7 @@ summary: "How this blog is built and shipped: Hugo, the Blowfish theme, and a Gi
 
 This post documents how I built and deployed this blog end to end: the architecture, every setup step, a line-by-line walkthrough of the deployment workflow, and the problems I ran into (and how I solved them).
 
-- **Live site**: [sagitdev.github.io](https://sagitdev.github.io)
+- **Live site**: private link
 - **Stack**: Hugo 0.167.0 (extended) · Blowfish theme · GitHub Actions · GitHub Pages
 - **Environment**: Intel Mac · macOS 15.7.9
 
@@ -72,7 +72,7 @@ rm hugo.toml
 
 | File | Purpose | Key changes |
 | --- | --- | --- |
-| `hugo.toml` | Core site settings | `theme = "blowfish"`, `baseURL = "https://sagitdev.github.io/"` |
+| `hugo.toml` | Core site settings | `theme = "blowfish"`, `baseURL = "暂时不公开"` |
 | `languages.en.toml` | Title, author info, social links | `title`, `[params.author]` |
 | `params.toml` | Theme feature settings | `[homepage] layout = "profile"` |
 | `menus.en.toml` | Top navigation menu | Add Posts, Tags, and a GitHub link |
@@ -112,13 +112,13 @@ resources/_gen/
 
 ### 2.7 Push to GitHub and enable Pages
 
-1. Create a public repository named exactly **`sagitdev.github.io`**. Don't add a README or any other initial files.
+1. Create a public repository named exactly **`<username>.github.io`**. Don't add a README or any other initial files.
 2. Push:
 
    ```bash
    git add .
    git commit -m "Initial blog setup with Blowfish theme and first post"
-   git remote add origin https://github.com/sagitdev/sagitdev.github.io.git
+   git remote add origin https://github.com/<username>/<username>.github.io.git
    git push -u origin main
    ```
 3. In the repo, go to **Settings → Pages → Source** and select **GitHub Actions**.
@@ -176,7 +176,7 @@ git push  ──────────────────────▶ 
                                    │
                                    ▼
                                   ⑥ Site updated, VM destroyed
-                                     https://sagitdev.github.io shows the new content
+                                     The site (暂时不公开) shows the new content
 ```
 
 The whole process usually takes 1–2 minutes. You can watch every step live on the repo's **Actions** page.
@@ -355,7 +355,7 @@ Installs Hugo on the VM.
         uses: actions/configure-pages@v5
 ```
 
-Reads the repo's Pages settings and outputs the site's official URL (`base_url`), e.g. `https://sagitdev.github.io`.
+Reads the repo's Pages settings and outputs the site's official URL (`base_url`), e.g. `暂时不公开`.
 
 - `id: pages`: names this step so later steps can read its outputs.
 
@@ -372,7 +372,7 @@ This is the actual "cooking": Hugo converts Markdown into web pages and writes t
 - `${{ steps.pages.outputs.base_url }}`: GitHub Actions **expression syntax**. Whatever is inside `${{ }}` is replaced with its real value at runtime. Here it means "take the `base_url` output from the step with id `pages` (step c)." The command ends up as:
 
   ```bash
-  hugo --minify --baseURL "https://sagitdev.github.io/"
+  hugo --minify --baseURL "暂时不公开"
   ```
 
 **Step e: Package and upload**
@@ -461,7 +461,7 @@ This also explains Problem 3 in Section 4: while Source was still the default "D
 - **TOML**: Hugo's config format. `[section]` defines a group; `[[section]]` defines one item in an array.
 - **`.gitignore`**: `public/` is a build output generated online by Actions, so it shouldn't be committed.
 - **`baseURL`**: the site's official address; it affects every generated link.
-- **The `sagitdev.github.io` repo name**: a repository named `username.github.io` becomes the root-domain site.
+- **The `<username>.github.io` repo name**: a repository named `username.github.io` becomes the root-domain site.
 
 ---
 
